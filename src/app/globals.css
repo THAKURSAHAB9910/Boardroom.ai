@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #06080c;
+  --color-panel-dark: #0c0f16;
+  --color-panel-light: #121722;
+  --color-border-dark: #1e2638;
+  --color-accent-cyan: #00f2fe;
+  --color-accent-gold: #c69c6d;
+  --color-accent-emerald: #10b981;
+  --color-accent-rose: #f43f5e;
+  --color-terminal-bg: #04060a;
+}
+
+:root {
+  --background: #06080c;
+  --foreground: #f3f4f6;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Modern styling helpers */
+.glassmorphism {
+  background: rgba(12, 15, 22, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 38, 56, 0.5);
+}
+
+.terminal-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
+  }
+}
+
+.pulse-glow-cyan {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes board-pulse {
+  0%, 100% {
+    transform: scale(1);
+    border-color: rgba(30, 38, 56, 0.6);
+  }
+  50% {
+    transform: scale(1.02);
+    border-color: rgba(59, 130, 246, 0.8);
+  }
+}
+
+.active-member {
+  animation: board-pulse 2s infinite ease-in-out;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #06080c;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2638;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
